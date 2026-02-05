@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>For My Little Kanda 🐼💖</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+
+*{box-sizing:border-box;}
+
+body{
+  margin:0;
+  font-family:"Segoe UI",sans-serif;
+  background:linear-gradient(135deg,#ff5f9e,#ffc3d8);
+  height:100vh;
+  overflow:hidden;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+}
+
+/* APP */
+.app{
+  width:360px;
+  max-width:95vw;
+  height:620px;
+  background:white;
+  border-radius:25px;
+  box-shadow:0 20px 40px rgba(0,0,0,0.3);
+  position:relative;
+  overflow:hidden;
+  display:flex;
+  flex-direction:column;
+  z-index:5;
+}
+
+/* HEADER */
+.top{
+  background:#ff4b6e;
+  color:white;
+  text-align:center;
+  padding:15px;
+  font-size:17px;
+  font-weight:bold;
+}
+
+/* TITLE */
+.bigText{
+  text-align:center;
+  font-size:18px;
+  font-weight:bold;
+  color:#ff2f5c;
+  margin:8px;
+}
+
+/* CONTENT */
+.content{
+  flex:1;
+  margin:10px;
+  padding:15px;
+  background:#fff5f8;
+  border-radius:15px;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  text-align:center;
+  font-size:17px;
+  color:#333;
+}
+
+/* BUTTON */
+.btn{
+  border:none;
+  padding:14px;
+  background:#ff4b6e;
+  color:white;
+  font-size:16px;
+  cursor:pointer;
+  border-radius:0 0 25px 25px;
+}
+
+/* FLOATING PANDAS */
+.panda{
+  position:absolute;
+  font-size:24px;
+  pointer-events:none;
+  z-index:1;
+}
+
+/* POPUP */
+.popup{
+  position:fixed;
+  inset:0;
+  background:rgba(0,0,0,0.7);
+  display:none;
+  justify-content:center;
+  align-items:center;
+  z-index:100;
+}
+
+.box{
+  background:white;
+  padding:25px;
+  border-radius:20px;
+  width:280px;
+  text-align:center;
+  animation:pop 0.4s ease;
+  position:relative;
+}
+
+@keyframes pop{
+  0%{transform:scale(0);}
+  100%{transform:scale(1);}
+}
+
+/* HUG + KISS */
+.hug{
+  font-size:42px;
+  margin:10px 0;
+  animation:hug 1.3s infinite alternate;
+  cursor:pointer;
+}
+
+@keyframes hug{
+  0%{ transform:scale(1) rotate(-5deg);}
+  100%{ transform:scale(1.2) rotate(5deg);}
+}
+
+/* HEART EXPLOSION */
+.heart{
+  position:absolute;
+  font-size:18px;
+  animation:explode 1s ease forwards;
+  pointer-events:none;
+}
+
+@keyframes explode{
+  0%{transform:scale(0);opacity:1;}
+  100%{transform:translate(var(--x),var(--y)) scale(1.5);opacity:0;}
+}
+
+.box h2{color:#ff4b6e;}
+
+</style>
+</head>
+
+<body>
+
+<div class="app" id="app">
+
+  <div class="top">🐼 My Little Kanda 🐼</div>
+
+  <div class="bigText">
+    💖 Kanda Muddu Chinnu Bangara Mental 💖
+  </div>
+
+  <div class="content" id="text">
+    💌 From your Pappuu 💖 & Kanna 🐼
+  </div>
+
+  <button class="btn" id="mainBtn" onclick="nextMessage()">Next 💌</button>
+
+</div>
+
+<!-- POPUP -->
+<div class="popup" id="popup">
+  <div class="box" id="box">
+
+    <h2>🐼 Sorry + Love 💖</h2>
+
+    <!-- Hug + Kiss -->
+    <div class="hug" onclick="heartBoom()">
+      🐼🤗🐼 😘
+    </div>
+
+    <p id="popupText"></p>
+
+    <button class="btn" onclick="closePopup()">Close 💕</button>
+  </div>
+</div>
+
+<script>
+
+/* MESSAGES */
+let messages = [
+ "I'm sorry for everything 😔💔",
+ "I never meant to hurt you 💕",
+ "I missed you sooooo much 🥺🐼",
+ "You're my heart ❤️",
+ "Without you I feel empty 😞",
+ "You're my happiness 😘",
+ "I promise to protect you 🫶",
+ "I love you endlessly 😍❤️"
+];
+
+let index = 0;
+let ended = false;
+
+function nextMessage(){
+
+ if(index < messages.length){
+
+   document.getElementById("text").innerText =
+     messages[index] + " My Little Kanda 💖";
+   index++;
+
+ } 
+ else if(!ended){
+
+   document.getElementById("text").innerText =
+     "Can I be your silly panda forever? 🐼❤️";
+
+   document.getElementById("mainBtn").innerText =
+     "Yes Please 💖";
+
+   ended = true;
+
+ } 
+ else{
+
+   showPopup();
+ }
+}
+
+/* SHOW POPUP */
+function showPopup(){
+
+ document.getElementById("popupText").innerHTML = `
+   My Little Kanda 🐼💖<br><br>
+   I’m really sorry 😔<br>
+   Please forgive me 🫶<br><br>
+   You are my world 🌍❤️<br>
+   My smile, my peace 😘<br><br>
+   I will love you forever 💞🔥<br><br>
+   Yours always,<br>
+   Pappuu 💖 & Kanna 🐼
+ `;
+
+ document.getElementById("popup").style.display="flex";
+}
+
+/* CLOSE */
+function closePopup(){
+ document.getElementById("popup").style.display="none";
+}
+
+/* HEART EXPLOSION */
+function heartBoom(){
+
+ const box = document.getElementById("box");
+
+ for(let i=0;i<25;i++){
+
+   const heart = document.createElement("div");
+   heart.className="heart";
+   heart.innerText="💖";
+
+   let x = (Math.random()*200-100)+"px";
+   let y = (Math.random()*200-100)+"px";
+
+   heart.style.setProperty("--x",x);
+   heart.style.setProperty("--y",y);
+
+   heart.style.left="50%";
+   heart.style.top="50%";
+
+   box.appendChild(heart);
+
+   setTimeout(()=>heart.remove(),1000);
+ }
+}
+
+/* FLYING PANDAS */
+function createPanda(){
+
+ const panda = document.createElement("div");
+ panda.className="panda";
+ panda.innerText="🐼💌";
+
+ let side=Math.floor(Math.random()*4);
+
+ let x,y,dx,dy;
+
+ if(side===0){x=-40;y=Math.random()*innerHeight;dx=innerWidth+80;dy=0;}
+ if(side===1){x=innerWidth+40;y=Math.random()*innerHeight;dx=-innerWidth-80;dy=0;}
+ if(side===2){x=Math.random()*innerWidth;y=-40;dx=0;dy=innerHeight+80;}
+ if(side===3){x=Math.random()*innerWidth;y=innerHeight+40;dx=0;dy=-innerHeight-80;}
+
+ panda.style.left=x+"px";
+ panda.style.top=y+"px";
+
+ document.body.appendChild(panda);
+
+ panda.animate([
+  {transform:"translate(0,0)"},
+  {transform:`translate(${dx}px,${dy}px)`}
+ ],{duration:7000,easing:"linear"});
+
+ setTimeout(()=>panda.remove(),7000);
+}
+
+/* START */
+setInterval(createPanda,400);
+
+</script>
+
+</body>
+</html>
